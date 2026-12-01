@@ -1,0 +1,165 @@
+/* =====================================================================
+   SIRACUSATLETICA — DATI DEL SITO (unico file da modificare)
+   ---------------------------------------------------------------------
+   Ogni dato ha uno "stato":
+     "confermato"  = verificato su fonte pubblica (es. scheda FIDAL)
+     "societa"     = comunicato dalla società, non verificato altrove
+     "verificare"  = da controllare prima della pubblicazione
+     "mancante"    = dato non disponibile: il sito mostra un segnaposto
+   Prima della pubblicazione: verificare i dati e impostare
+   settings.showStatusBadges = false per nascondere le etichette.
+   ===================================================================== */
+window.SITE = {
+  settings: {
+    showStatusBadges: true,   // false in produzione
+    season: "2026-2027"       // stagione sportiva in corso
+  },
+
+  club: {
+    name: "A.S.D. Siracusatletica",
+    founded: 2012,
+    city: "Siracusa",
+    fidalCode: { value: "SR248", status: "confermato", source: "https://www.fidal.it/societa/Siracusatletica/SR248" },
+    legalAddress: { value: "Via Ticino 8, 96100 Siracusa (SR)", status: "confermato", note: "Indirizzo riportato sulla scheda FIDAL" },
+    president: { value: "Salvatore Dell'Aquila", status: "confermato", note: "Presidente secondo la scheda FIDAL" },
+    milestones: [
+      { year: "2012", text: "Fondazione della società a Siracusa", status: "societa" },
+      { year: "2013", text: "Realtà di riferimento dell'atletica siciliana dal 2013", status: "societa" },
+      { year: "2023", text: "3ª squadra Under 18 in Italia — 2023", status: "societa" }
+    ]
+  },
+
+  hero: {
+    claim: ["Ogni giro,", "un passo", "avanti."],
+    lead: "Dal 2012 accompagniamo bambini, ragazzi e atleti a Siracusa: dai primi passi sulla pista fino alla linea del traguardo.",
+    image: null,            // es. "assets/img/hero.jpg" (atleta in gara, orizzontale, min 2000px)
+    imageAlt: "Atleta della Siracusatletica in gara sulla pista"
+  },
+
+  values: ["Impegno", "Disciplina", "Rispetto reciproco", "Costanza", "Spirito di squadra", "Passione per lo sport"],
+
+  staff: [
+    { role: "Presidente", name: "Salvatore Dell'Aquila", status: "confermato" },
+    { role: "Direttore tecnico", name: "Salvatore Dell'Aquila", status: "societa" }
+    // Aggiungere gli allenatori: { role: "Allenatore settore giovanile", name: "...", status: "societa" }
+  ],
+
+  /* ---- Statistiche atleti ------------------------------------------
+     Fonte: scheda FIDAL, consultata il 01/12/2026.
+     Nota: il brief iniziale riportava 120 atleti (83 U / 37 D);
+     la scheda FIDAL alla data di consultazione ne riporta 122.          */
+  stats: {
+    source: "Scheda FIDAL SR248",
+    sourceUrl: "https://www.fidal.it/societa/Siracusatletica/SR248",
+    checkedOn: "01/12/2026",
+    status: "verificare",
+    categories: [
+      { name: "Esordienti", ages: "6-11",  m: 32, f: 9,  youth: true },
+      { name: "Ragazzi",    ages: "12-13", m: 9,  f: 8,  youth: true },
+      { name: "Cadetti",    ages: "14-15", m: 8,  f: 3,  youth: true },
+      { name: "Allievi",    ages: "16-17", m: 6,  f: 12, youth: true },
+      { name: "Juniores",   ages: "18-19", m: 13, f: 6,  youth: false },
+      { name: "Promesse",   ages: "20-22", m: 4,  f: 0,  youth: false },
+      { name: "Seniores",   ages: "23-34", m: 5,  f: 1,  youth: false },
+      { name: "Master",     ages: "35+",   m: 6,  f: 0,  youth: false }
+    ]
+  },
+
+  /* ---- Percorso formativo (età incluse) ---------------------------- */
+  paths: [
+    { id: "baby", name: "Baby e attività motoria di base", from: 4, to: 5, color: "lime",
+      text: "Primi approcci al movimento e allo sport, attraverso il gioco.",
+      focus: ["Coordinazione", "Gioco", "Movimento", "Capacità motorie di base", "Socializzazione"],
+      image: null, imageAlt: "Bambini di 4-5 anni durante un'attività motoria" },
+    { id: "avviamento", name: "Avviamento all'atletica", from: 6, to: 11, color: "green",
+      text: "Scoperta delle specialità dell'atletica e sviluppo delle capacità motorie.",
+      focus: ["Corsa", "Salti", "Lanci", "Coordinazione", "Velocità", "Agilità", "Gioco e apprendimento"],
+      image: null, imageAlt: "Bambini di 6-11 anni in pista" },
+    { id: "preago", name: "Pre-agonistica", from: 12, to: 17, color: "blue",
+      text: "Preparazione e consolidamento delle capacità atletiche, verso le prime competizioni.",
+      focus: ["Sviluppo tecnico", "Preparazione atletica", "Resistenza", "Velocità", "Tecnica delle specialità", "Avvicinamento alle competizioni"],
+      image: null, imageAlt: "Ragazzi di 12-17 anni durante un allenamento" }
+  ],
+
+  /* ---- Corsi e orari ------------------------------------------------
+     confirmed: true SOLO quando la società conferma gli orari della
+     stagione indicata in "season". Con false il sito mostra gli orari
+     come archivio e invita a contattare la segreteria.                  */
+  schedule: {
+    season: "2023-2024",
+    confirmed: false,
+    venue: "Campo Scuola Pippo Di Natale",
+    courses: [
+      { name: "Baby",       from: 4,  to: 5,  days: ["Lun", "Ven"],        time: "16:15-17:15" },
+      { name: "Cuccioli 1", from: 6,  to: 8,  days: ["Lun", "Mer", "Ven"], time: "16:15-17:15" },
+      { name: "Eso 1",      from: 9,  to: 11, days: ["Lun", "Mer", "Ven"], time: "16:15-17:15" },
+      { name: "Cuccioli 2", from: 6,  to: 8,  days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
+      { name: "Eso 2",      from: 9,  to: 11, days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
+      { name: "Promo 1",    from: 12, to: 15, days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
+      { name: "Promo 2",    from: 12, to: 15, days: ["Lun", "Ven"],        time: "18:30-19:30" },
+      { name: "Pre-Ago",    from: 13, to: 17, days: ["Lun", "Mer", "Ven"], time: "18:30-19:30" }
+    ]
+  },
+
+  /* ---- Sedi (nessuna coordinata inventata: link di ricerca Maps) ---- */
+  venues: [
+    { name: "Campo Scuola Pippo Di Natale", town: "Siracusa", address: null, role: "Sede dei corsi di atletica leggera",
+      main: true, status: "societa", mapsQuery: "Campo Scuola Pippo Di Natale Siracusa", image: null },
+    { name: "I.C. Lombardo Radice", town: "Siracusa", address: "Via Archia", role: "Progetto Porte Aperte Sport",
+      status: "verificare", mapsQuery: "Istituto Comprensivo Lombardo Radice Via Archia Siracusa" },
+    { name: "I.C. Salvatore Quasimodo", town: "Floridia", address: "Viale Vittorio Veneto", role: "Progetto Porte Aperte Sport",
+      status: "verificare", mapsQuery: "Istituto Comprensivo Salvatore Quasimodo Viale Vittorio Veneto Floridia" },
+    { name: "I.C. G.E. Rizzo", town: "Melilli", address: "Via Matteotti", role: "Progetto Porte Aperte Sport",
+      status: "verificare", mapsQuery: "Istituto Comprensivo G.E. Rizzo Via Matteotti Melilli" }
+  ],
+
+  /* ---- Mezzofondo ---------------------------------------------------
+     practiced: elencare SOLO le distanze effettivamente praticate
+     (es. ["800", "1500"]). null = non ancora verificato.               */
+  middleDistance: {
+    claim: "Il mezzofondo è l'arte di trovare il proprio ritmo.",
+    distances: [800, 1500, 3000, 5000],
+    practiced: null,
+    status: "verificare"
+  },
+
+  /* ---- Manifestazioni (fonte: scheda FIDAL, anno non indicato) ----- */
+  events: [
+    { date: "01/02", year: null, name: "1° Cross MD Sicily School (Campionato provinciale di cross)", level: "Regionale", type: "Cross", place: "Siracusa", status: "confermato" },
+    { date: "08/02", year: null, name: "C.d.S. cross giovanile — 2ª prova regionale", level: "Regionale", type: "Cross", place: "Siracusa", status: "confermato" },
+    { date: "28/03", year: null, name: "12° Festival del Mezzofondo", level: "Regionale", type: "Pista", place: "Siracusa", status: "confermato", festival: true },
+    { date: "11/04", year: null, name: "C.d.S. Ragazzi/e su pista — Finale regionale", level: "Regionale", type: "Pista", place: "Siracusa", status: "confermato" },
+    { date: "30/05", year: null, name: "2° Trofeo Sicilia — 2ª tappa Trofeo KIDS Plus", level: "Regionale", type: "Pista", place: "Siracusa", status: "confermato" },
+    { date: "26/09", year: null, name: "1° Meeting Prometeo", level: "Regionale", type: "Pista", place: "Siracusa", status: "confermato", cancelled: true },
+    { date: "24/10", year: null, name: "C.d.S. e individuale prove multiple Ragazzi/e", level: "Regionale", type: "Pista", place: "Siracusa", status: "confermato" }
+  ],
+  eventsNote: "Manifestazioni svolte a Siracusa secondo la scheda FIDAL; la fonte non indica l'anno.",
+
+  /* ---- Risultati: aggiungere solo risultati verificati -------------- */
+  results: [
+    { date: "2023", event: "Classifica nazionale di società", discipline: "—", category: "Under 18", result: "—", position: "3ª", team: true, status: "societa" }
+    // { date: "GG/MM/AAAA", event: "...", discipline: "800 m", category: "Allievi", result: "2:01.45", position: "1°", athlete: "Nome Cognome", status: "confermato" }
+  ],
+
+  festival: {
+    name: "Festival del Mezzofondo",
+    editions: [
+      { number: 12, date: "28/03", year: null, place: "Siracusa", results: null, status: "confermato" }
+    ],
+    next: null,        // es. { number: 13, date: "GG/MM/AAAA" } quando confermato
+    gallery: []        // es. [{ src: "assets/img/festival-1.jpg", alt: "..." }]
+  },
+
+  /* ---- Promozioni: active true solo per iniziative in corso --------- */
+  promotions: [
+    { title: "Porta un amico", text: "Iscrizione gratuita a tutti i tesserati che portano un nuovo iscritto.", active: false, note: "Promozione autunnale storica, non attiva" }
+  ],
+
+  /* ---- Contatti ------------------------------------------------------ */
+  contacts: {
+    secretary: { label: "Segreteria", phone: "392 607 0708", tel: "+393926070708", status: "societa" },
+    technical: { label: "Direttore tecnico", name: "Salvatore Dell'Aquila", phone: "339 802 3553", tel: "+393398023553", status: "societa" },
+    email: { value: null, status: "verificare", note: "Ricevuto 'sr248@fidalit'; la scheda FIDAL riporta 'SR248fidal.it'. Non pubblicato finché non verificato." },
+    social: []         // aggiungere solo profili ufficiali verificati
+  }
+};

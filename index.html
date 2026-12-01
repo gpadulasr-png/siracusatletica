@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siracusatletica — Atletica leggera a Siracusa dal 2012</title>
+<meta name="description" content="A.S.D. Siracusatletica: atletica leggera a Siracusa dal 2012. Corsi per bambini e ragazzi dai 4 ai 17 anni, pre-agonistica, mezzofondo e gare.">
+<meta name="theme-color" content="#07904F">
+<meta property="og:title" content="Siracusatletica — Ogni giro, un passo avanti">
+<meta property="og:description" content="Atletica leggera a Siracusa dal 2012: formazione, performance, community.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='16' rx='8' fill='none' stroke='%2307904F' stroke-width='3'/%3E%3Ccircle cx='24' cy='12' r='3' fill='%23AAC80C'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsOrganization","name":"A.S.D. Siracusatletica","sport":"Atletica leggera","foundingDate":"2012","address":{"@type":"PostalAddress","streetAddress":"Via Ticino 8","postalCode":"96100","addressLocality":"Siracusa","addressRegion":"SR","addressCountry":"IT"},"telephone":"+393926070708"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Siracusatletica, torna all'inizio">
+    <svg class="lap" viewBox="0 0 44 28" aria-hidden="true"><rect x="2" y="2" width="40" height="24" rx="12" class="lap-bg"/><rect x="2" y="2" width="40" height="24" rx="12" class="lap-fg" pathLength="100"/></svg>
+    <span>Siracusatletica</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Navigazione principale">
+    <ol>
+      <li><a href="#chi-siamo"><i>1</i>Chi siamo</a></li>
+      <li><a href="#numeri"><i>2</i>Numeri</a></li>
+      <li><a href="#percorso"><i>3</i>Percorso</a></li>
+      <li><a href="#corsi"><i>4</i>Corsi</a></li>
+      <li><a href="#sedi"><i>5</i>Sedi</a></li>
+      <li><a href="#mezzofondo"><i>6</i>Mezzofondo</a></li>
+      <li><a href="#gare"><i>7</i>Gare</a></li>
+    </ol>
+    <a class="btn btn-primary menu-cta" href="#contatti">Entra nella squadra</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Apri il menu</span></button>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-track" aria-hidden="true">
+    <svg id="heroTrack" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-inner">
+    <p class="kicker">Atletica leggera · Siracusa · dal 2012</p>
+    <h1 id="hero-title" class="hero-title"></h1>
+    <p class="hero-lead" id="heroLead"></p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contatti">Entra nella Siracusatletica <b aria-hidden="true">→</b></a>
+      <a class="btn btn-ghost" href="#percorso">Trova il corso per età</a>
+    </div>
+  </div>
+  <ul class="hero-strip" id="heroStrip"></ul>
+  <div class="speed" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<!-- 2. CHI SIAMO -->
+<section class="band about" id="chi-siamo" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-year reveal" aria-hidden="true"><span>20</span><span>12</span></div>
+    <div class="about-text">
+      <p class="eyebrow reveal">La nostra storia</p>
+      <h2 id="about-title" class="reveal">Più di una squadra: una comunità che corre insieme.</h2>
+      <p class="reveal">Siamo un'associazione sportiva dilettantistica nata a Siracusa nel 2012 per promuovere l'atletica leggera sul territorio. Accompagniamo atleti di tutte le età e di ogni livello: dalle categorie giovanili agli assoluti, dai principianti agli atleti più esperti.</p>
+      <div class="mission reveal">
+        <h3>La nostra missione</h3>
+        <p>Promuovere uno stile di vita sano e attivo attraverso l'atletica, sviluppando il potenziale di ogni atleta con una formazione di qualità. I nostri atleti si sono distinti a livello regionale e nazionale; insieme a loro crescono amicizie, benessere e rispetto.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="timeline reveal" id="milestones"></div></div>
+  <div class="wrap values-wrap">
+    <h3 class="values-title reveal">I nostri valori, corsia per corsia</h3>
+    <ol class="lanes" id="values"></ol>
+  </div>
+  <div class="wrap staff reveal">
+    <h3>La nostra squadra</h3>
+    <p>Un team di allenatori dedicati e appassionati, impegnati nella crescita di ogni atleta.</p>
+    <ul id="staff"></ul>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 360 100 420 20 720 20 S 1080 100 1440 100"/><path d="M0 112 C 360 112 420 32 720 32 S 1080 112 1440 112"/><path d="M0 88 C 360 88 420 8 720 8 S 1080 88 1440 88"/></svg>
+
+<!-- 3. NUMERI -->
+<section class="band stats" id="numeri" aria-labelledby="stats-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">La nostra community</p>
+    <h2 id="stats-title" class="reveal">Una squadra che accompagna la crescita sportiva attraverso tutte le età.</h2>
+    <div class="stats-grid">
+      <div class="stats-total reveal">
+        <span class="mega" id="totalCount" data-count="0">0</span>
+        <span class="mega-label">atleti tesserati</span>
+        <div class="ring-wrap">
+          <svg id="genderRing" viewBox="0 0 220 140" role="img" aria-labelledby="ringDesc"><title id="ringDesc">Ripartizione uomini e donne</title></svg>
+          <ul class="ring-legend" id="genderLegend"></ul>
+        </div>
+      </div>
+      <div class="stats-cats reveal">
+        <div class="cat-head">
+          <h3>Dai primi passi ai master</h3>
+          <div class="seg" role="group" aria-label="Filtra per sesso" id="catFilter">
+            <button aria-pressed="true" data-k="all">Tutti</button><button aria-pressed="false" data-k="m">Uomini</button><button aria-pressed="false" data-k="f">Donne</button>
+          </div>
+        </div>
+        <div class="cats" id="cats"></div>
+        <p class="youth-note" id="youthNote"></p>
+      </div>
+    </div>
+    <p class="source" id="statsSource"></p>
+  </div>
+</section>
+
+<!-- 4. PERCORSO -->
+<section class="band path" id="percorso" aria-labelledby="path-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">Il percorso formativo · dai 4 ai 17 anni</p>
+    <h2 id="path-title" class="reveal">Quanti anni ha tuo figlio?</h2>
+    <p class="reveal lead-s">Tocca l'età: ti mostriamo il percorso e i corsi adatti.</p>
+    <div class="age-track reveal" role="group" aria-label="Seleziona l'età" id="ages"></div>
+    <div class="stages" id="stages"></div>
+  </div>
+</section>
+
+<!-- 5. CORSI -->
+<section class="band courses" id="corsi" aria-labelledby="courses-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">I corsi</p>
+    <h2 id="courses-title" class="reveal">Una settimana in pista.</h2>
+    <div class="notice reveal" id="scheduleNotice" role="note"></div>
+    <div class="day-tabs" role="tablist" aria-label="Giorno della settimana" id="dayTabs"></div>
+    <div class="day-board" id="dayBoard" role="tabpanel" aria-live="polite"></div>
+    <p class="source" id="ageFilterNote"></p>
+  </div>
+</section>
+
+<!-- 6. SEDI -->
+<section class="band venues" id="sedi" aria-labelledby="venues-title">
+  <div class="wrap venues-grid">
+    <div>
+      <p class="eyebrow reveal">Dove ci alleniamo</p>
+      <h2 id="venues-title" class="reveal">Da Siracusa a Floridia e Melilli.</h2>
+      <div class="venue-main reveal" id="venueMain"></div>
+    </div>
+    <div class="venue-map reveal">
+      <svg id="venueMap" viewBox="0 0 420 360" role="img" aria-labelledby="mapDesc"><title id="mapDesc">Schema delle sedi tra Melilli, Floridia e Siracusa</title></svg>
+      <p class="source">Schema indicativo, non in scala.</p>
+    </div>
+  </div>
+  <div class="wrap"><ul class="venue-list" id="venueList"></ul></div>
+</section>
+
+<!-- 7. MEZZOFONDO -->
+<section class="band middle" id="mezzofondo" aria-labelledby="mid-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">La nostra identità sportiva</p>
+    <h2 id="mid-title" class="mid-claim reveal"></h2>
+    <div class="mid-grid">
+      <div class="lap-viz reveal">
+        <svg id="lapTrack" viewBox="0 0 400 240" role="img" aria-labelledby="lapDesc"><title id="lapDesc">Visualizzazione dei giri di pista per distanza</title></svg>
+        <div class="lap-readout"><span class="lap-num" id="lapNum">2</span><span id="lapText">giri di pista da 400 m</span></div>
+      </div>
+      <div class="mid-side reveal">
+        <div class="seg seg-lg" role="group" aria-label="Distanza" id="distButtons"></div>
+        <div class="lap-bars" id="lapBars" aria-hidden="true"></div>
+        <h3>Come si costruisce una gara</h3>
+        <svg id="effort" class="effort" viewBox="0 0 520 170" role="img" aria-labelledby="effDesc"><title id="effDesc">Schema qualitativo della progressione dello sforzo in una gara di mezzofondo</title></svg>
+        <p class="source">Schema qualitativo, senza dati cronometrici.</p>
+        <ul class="mid-words"><li>Determinazione</li><li>Resistenza</li><li>Concentrazione</li><li>Tecnica</li><li>Spirito competitivo</li></ul>
+        <p class="source" id="midNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. GARE -->
+<section class="band races" id="gare" aria-labelledby="races-title">
+  <div class="wrap">
+    <p class="eyebrow reveal">Gare, risultati, eventi</p>
+    <h2 id="races-title" class="reveal">Il tabellone.</h2>
+    <div class="board reveal">
+      <div class="board-head"><h3>Manifestazioni a Siracusa</h3><span class="board-dot" aria-hidden="true"></span></div>
+      <table class="stack"><thead><tr><th>Data</th><th>Manifestazione</th><th>Tipo</th><th>Livello</th></tr></thead><tbody id="eventRows"></tbody></table>
+      <p class="source" id="eventsNote"></p>
+    </div>
+    <div class="board reveal">
+      <div class="board-head"><h3>Risultati</h3></div>
+      <table class="stack"><thead><tr><th>Data</th><th>Manifestazione</th><th>Specialità</th><th>Categoria</th><th class="num">Risultato</th><th class="num">Pos.</th></tr></thead><tbody id="resultRows"></tbody></table>
+      <p class="source">Pubblichiamo solo risultati verificati. Nuovi risultati in arrivo.</p>
+    </div>
+    <article class="festival reveal" id="festival" aria-labelledby="fest-title">
+      <div class="fest-copy">
+        <p class="eyebrow">Evento della società</p>
+        <h3 id="fest-title">Festival del Mezzofondo</h3>
+        <div id="festInfo"></div>
+      </div>
+      <div class="gallery" id="festGallery" tabindex="0" aria-label="Galleria fotografica del Festival"></div>
+    </article>
+  </div>
+</section>
+
+<!-- PROMOZIONI (visibile solo se attive) -->
+<section class="band promos" id="promozioni" hidden aria-label="Promozioni in corso"><div class="wrap" id="promoList"></div></section>
+
+<!-- 9. CONTATTI -->
+<section class="band contact" id="contatti" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title" class="contact-title reveal">Entra nella<br>Siracusatletica.</h2>
+    <p class="lead-s reveal">Chiamaci: ti aiutiamo a scegliere il corso giusto e ti raccontiamo come iscriverti.</p>
+    <div class="calls" id="calls"></div>
+    <div class="contact-extra reveal" id="contactExtra"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-lanes" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H1440M0 30H1440M0 50H1440M0 70H1440"/></svg>
+  <div class="wrap foot-grid">
+    <p class="foot-mark">Siracusatletica</p>
+    <div id="footInfo"></div>
+    <nav aria-label="Link rapidi"><a href="#percorso">Percorso</a><a href="#corsi">Corsi</a><a href="#mezzofondo">Mezzofondo</a><a href="#gare">Gare</a><a href="#contatti">Contatti</a></nav>
+  </div>
+  <p class="wrap foot-legal" id="footLegal"></p>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-primary" href="#contatti">Entra nella squadra</a></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
