@@ -31,6 +31,7 @@ Prima di andare online: impostare `settings.showStatusBadges: false`.
 - **Risultati:** aggiungere righe in `results` (solo risultati verificati).
 - **Festival:** aggiungere edizioni in `festival.editions`, foto in `festival.gallery`, prossima edizione in `festival.next`.
 - **Promozioni:** `active: true` per mostrarle; la sezione compare solo se c'è almeno una promozione attiva.
+- **Dicono di noi:** pagina `stampa.html`, articoli in `press` dentro `data.js` (testata, data, titolo, link).
 - **Foto:** salvare in `assets/img/` (JPG/WebP, lato lungo ≤ 2000 px) e indicare il percorso nei campi `image` (hero, percorsi, sedi).
 
 ## Stato dei dati (al 01/12/2026)

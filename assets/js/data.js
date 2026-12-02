@@ -161,5 +161,50 @@ window.SITE = {
     technical: { label: "Direttore tecnico", name: "Salvatore Dell'Aquila", phone: "339 802 3553", tel: "+393398023553", status: "societa" },
     email: { value: null, status: "verificare", note: "Ricevuto 'sr248@fidalit'; la scheda FIDAL riporta 'SR248fidal.it'. Non pubblicato finché non verificato." },
     social: []         // aggiungere solo profili ufficiali verificati
-  }
+  },
+
+  /* ---- Dicono di noi (pagina stampa.html) ----------------------------
+     Solo articoli reali con link. date: "AAAA-MM-GG" oppure null.
+     status "verificare" = titolo/data ricavati dal link, da controllare. */
+  press: [
+    { source: "SiracusaOggi", date: "2025-09-21", status: "confermato",
+      title: "Atletica, nuovo record italiano a Siracusa: è di Cavazzuti-Romico-Osaro-Guerrieri",
+      url: "https://www.siracusaoggi.it/atletica-nuovo-record-italiano-a-siracusa-e-di-cavazzuti-romico-osaro-guerrieri/" },
+    { source: "Sicilia Running", date: "2023-09-26", status: "confermato",
+      title: "Allievi: Siracusatletica seconda nella finale scudetto. Giliberto e 4×400 show",
+      url: "https://siciliarunning.it/2023/09/26/allievi-siracusatletica-seconda-nella-finale-scudetto-giliberto-e-4x400-show/" },
+    { source: "Sicilia Running", date: "2021-09-13", status: "verificare",
+      title: "Campionato regionale individuale Cadetti: tutti i risultati",
+      url: "https://siciliarunning.it/2021/09/13/campionato-regionale-individuale-cadetti-e-tutti-i-risultati/" },
+    { source: "Sicilia Running", date: "2020-09-14", status: "confermato",
+      title: "Campionati Italiani Allievi: Siracusatletica magnifica ottava. A medaglia Miriam Miceli (800) e Ben Chabene (lungo)",
+      url: "https://siciliarunning.it/2020/09/14/campionati-italiani-allievi-siracusatletica-magnifica-ottava-a-medaglia-miriam-miceli-800-e-ben-chabene-lungo/" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "La risposta alla violenza è lo sport: l'esempio della Siracusatletica",
+      url: "https://www.lasicilia.it/news/sport/3085295/la-risposta-alla-violenza-e-lo-sport-lesempio-della-siracusatletica.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, la Sicilia si tinge d'azzurro con i due talenti siracusani Elisa Valenti e Luca Cavazzuti",
+      url: "https://www.lasicilia.it/news/sport/3059807/atletica-la-sicilia-si-tinge-d-azzurro-con-i-due-talenti-siracusani-elisa-valenti-e-luca-cavazzuti.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, oggi sprinter in primo piano: Mohamed Soudassi corre a Napoli e a Capo d'Orlando il 2° Trofeo della velocità",
+      url: "https://www.lasicilia.it/news/sport/3058261/atletica-oggi-sprinter-in-primo-piano-mohamed-soudassi-corre-a-napoli-e-a-capo-d-orlando-il-2-trofeo-della-velocita.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, tricolori Under 20 a Caorle con i talenti siciliani a caccia del pass per i Mondiali",
+      url: "https://www.lasicilia.it/news/sport/3054280/atletica-tricolori-under-20-a-caorle-con-i-talenti-siciliani-a-caccia-del-pass-per-i-mondiali.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, il siracusano Luca Cavazzuti migliora un record che durava dal 1966",
+      url: "https://www.lasicilia.it/news/sport/3027715/atletica-il-siracusano-luca-cavazzuti-migliora-un-record-che-durava-dal-1966.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, domenica Siracusa diventa capitale del fondo italiano",
+      url: "https://www.lasicilia.it/news/sport/3015532/atletica-domenica-siracusa-diventa-capitale-del-fondo-italiano.html" },
+    { source: "La Sicilia", date: null, status: "verificare",
+      title: "Atletica, test cross a Siracusa in occasione del tradizionale stage nazionale di fine anno",
+      url: "https://www.lasicilia.it/news/sport/3011103/atletica-test-cross-a-siracusa-in-occasione-del-tradizionale-stage-nazionale-di-fine-anno.html" },
+    { source: "La Sicilia", date: null, status: "verificare", kind: "Fotogallery",
+      title: "Siracusatletica, 10 anni di grandi successi",
+      url: "https://www.lasicilia.it/gallery/sport/1694844/siracusatletica-10-anni-di-grandi-successi.html" },
+    { source: "La Sicilia", date: null, status: "verificare", kind: "Fotogallery",
+      title: "Atletica, la Sicilia del cross ha fatto il pieno",
+      url: "https://www.lasicilia.it/gallery/sport/778328/atletica-la-sicilia-del-cross-ha-fatto-il-pieno.html" }
+  ]
 };

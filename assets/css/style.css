@@ -415,3 +415,39 @@ tr.cx td:nth-child(2){text-decoration:line-through}
   .board-dot{animation:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* PAGINA "DICONO DI NOI" */
+.press-back{font-weight:700;font-size:15px;text-decoration:none;padding:10px 14px;border-radius:99px;border:1.5px solid var(--ink)}
+.press-back:hover{background:var(--ink);color:#fff}
+.press-hero{position:relative;padding:150px 0 120px;background:var(--bg2);overflow:hidden;border-bottom:1px solid var(--line)}
+.press-lanes{position:absolute;inset:auto 0 0;width:100%;height:80px}
+.press-lanes path{stroke:#fff;stroke-width:3;fill:none}
+.press-lanes .press-runner{stroke:var(--lime);stroke-width:4;stroke-dasharray:60 1000;stroke-dashoffset:60;animation:pressRun 6s linear infinite}
+@keyframes pressRun{to{stroke-dashoffset:-1000}}
+.press-hero .wrap{position:relative}
+.press-hero h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(64px,11vw,150px);line-height:.85;letter-spacing:-.02em;color:var(--green)}
+.press-lead{font-size:clamp(18px,2vw,22px);max-width:36em;margin:18px 0 6px}
+.press-count{color:var(--muted);font-weight:600;margin:0}
+.press-body{padding-block:48px 80px}
+.press-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.press-filter button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.press-filter button small{color:var(--muted);font-weight:600;margin-inline-start:4px}
+.press-filter button:hover{border-color:var(--green)}
+.press-filter button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.press-filter button[aria-pressed=true] small{color:#dff2e8}
+.press-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.press-item{border-bottom:1px solid var(--line);animation:pressIn .5s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes pressIn{from{opacity:0;transform:translateY(10px)}}
+.press-item a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta go" "title go";gap:6px 24px;padding:22px 16px 22px 22px;text-decoration:none;position:relative;transition:background .2s}
+.press-item a::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:2px;background:var(--lime);transform:scaleY(.35);transition:transform .3s var(--ease),background .3s}
+.press-item a:hover{background:var(--bg2)}
+.press-item a:hover::before,.press-item a:focus-visible::before{transform:none;background:var(--green)}
+.press-meta{grid-area:meta;font-size:14px;color:var(--muted)}
+.press-meta strong{color:var(--blue)}
+.press-title{grid-area:title;font-weight:800;font-size:clamp(19px,2vw,24px);line-height:1.25;font-stretch:90%}
+.press-go{grid-area:go;align-self:center;font-weight:700;font-size:14px;color:var(--green);white-space:nowrap}
+.press-go b{display:inline-block;transition:transform .2s}
+.press-item a:hover .press-go b{transform:translate(3px,-3px)}
+.press-note{color:var(--muted);font-size:14px;margin-top:26px}
+@media(max-width:700px){.press-item a{grid-template-columns:1fr;grid-template-areas:"meta" "title" "go";padding-inline:18px 8px}.press-go{justify-self:start;margin-top:4px}.press-hero{padding-top:120px}}
+@media(prefers-reduced-motion:reduce){.press-lanes .press-runner,.press-item{animation:none}}
