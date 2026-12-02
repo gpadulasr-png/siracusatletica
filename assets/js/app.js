@@ -43,7 +43,8 @@ $("#heroStrip").innerHTML = [
 
 /* ---------- CHI SIAMO ---------- */
 $("#milestones").innerHTML = ms.map(m => `<div class="ms"><b>${esc(m.year)}</b><p>${esc(m.text)} ${badge(m.status)}</p></div>`).join("");
-$("#founders").innerHTML = S.club.founders.map((n, i) => `<li><span class="fd-lane" aria-hidden="true">${i + 1}</span><span class="fd-name">${esc(n)}</span><span class="fd-role">Socio fondatore · ${S.club.founded}</span></li>`).join("");
+$("#founders").innerHTML = S.club.founders.map((n, i) => { const pres = n === S.club.president.value;
+  return `<li${pres ? ' class="fd-pres"' : ""}><span class="fd-lane" aria-hidden="true">${i + 1}</span><span class="fd-name">${esc(n)}</span>${pres ? `<span class="fd-role">Presidente</span>` : ""}</li>`; }).join("");
 $("#values").innerHTML = S.values.map((v, i) => `<li class="reveal"><span class="ln">${i + 1}</span><span class="lv">${esc(v)}</span><span class="la" aria-hidden="true">→</span></li>`).join("");
 $("#staff").innerHTML = S.staff.map(p => `<li><span><small>${esc(p.role)}</small><br><strong>${esc(p.name)}</strong></span>${badge(p.status)}</li>`).join("")
   + (S.settings.showStatusBadges ? `<li><span><small>Allenatori</small><br><strong>Staff tecnico da completare</strong></span>${badge("mancante")}</li>` : "");

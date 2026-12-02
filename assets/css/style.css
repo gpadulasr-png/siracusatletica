@@ -169,7 +169,12 @@ p{margin:0 0 1em}
 .fd-lane{font-weight:900;font-stretch:62%;font-size:46px;line-height:.9;color:var(--green);margin-bottom:10px}
 .fd-name{font-weight:800;font-size:19px;line-height:1.2;font-stretch:90%}
 .fd-role{font-size:13.5px;color:var(--muted);font-weight:600}
-@media(max-width:860px){.founders{grid-template-columns:1fr}.founders li{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-inline-end:0;border-bottom:2px solid #fff;padding:16px 18px}.fd-lane{font-size:32px;margin:0;width:28px}.fd-role{flex-basis:100%;padding-inline-start:42px}}
+.founders li.fd-pres{background:var(--green);color:#fff}
+.fd-pres .fd-lane{color:var(--lime)}
+.fd-pres .fd-name{font-size:21px}
+.fd-pres .fd-role{color:var(--ink);background:var(--lime);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.07em;padding:4px 9px;border-radius:99px;align-self:flex-start;margin-top:6px}
+.fd-pres::before{content:"";position:absolute;top:14px;right:14px;width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23AAC80C' d='M3 18h18l-1.5-10-5 4L12 5l-2.5 7-5-4z'/%3E%3C/svg%3E")}
+@media(max-width:860px){.founders{grid-template-columns:1fr}.founders li{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-inline-end:0;border-bottom:2px solid #fff;padding:16px 18px}.fd-lane{font-size:32px;margin:0;width:28px}.fd-role{flex-basis:100%;padding-inline-start:42px}.fd-pres .fd-role{flex-basis:auto;margin-inline-start:42px;padding-inline-start:9px}.founders li.fd-pres{padding-block:22px}}
 .values-wrap{margin-top:clamp(56px,8vw,110px)}
 .values-title{margin-bottom:18px}
 .lanes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
