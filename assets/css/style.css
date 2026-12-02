@@ -459,12 +459,6 @@ tr.cx td:nth-child(2){text-decoration:line-through}
 .rev.is-example blockquote p{color:var(--muted);font-style:italic}
 .rev-who{margin:0;display:flex;flex-direction:column;font-size:15px}
 .rev-who span{color:var(--blue);font-weight:600;font-size:14px}
-.press-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.press-filter button{font:inherit;font-size:15px;font-weight:700;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
-.press-filter button small{color:var(--muted);font-weight:600;margin-inline-start:4px}
-.press-filter button:hover{border-color:var(--green)}
-.press-filter button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.press-filter button[aria-pressed=true] small{color:#dff2e8}
 .press-list{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .press-item{border-bottom:1px solid var(--line);animation:pressIn .5s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
 @keyframes pressIn{from{opacity:0;transform:translateY(10px)}}

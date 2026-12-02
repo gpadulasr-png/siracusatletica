@@ -9,13 +9,8 @@ const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day
 
 const items = [...S.press].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 const sources = [...new Set(items.map(i => i.source))];
-let current = "Tutte";
-
-$("#pressFilter").innerHTML = ["Tutte", ...sources].map(s =>
-  `<button type="button" aria-pressed="${s === current}" data-s="${esc(s)}">${esc(s)} <small>${s === "Tutte" ? items.length : items.filter(i => i.source === s).length}</small></button>`).join("");
-
 const render = () => {
-  const list = items.filter(i => current === "Tutte" || i.source === current);
+  const list = items;
   $("#pressCount").textContent = `${items.length} articoli · ${sources.length} testate`;
   $("#pressList").innerHTML = list.map((i, n) => `
     <li class="press-item" style="--i:${n}">
@@ -26,11 +21,7 @@ const render = () => {
       </a>
     </li>`).join("");
 };
-$("#pressFilter").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  current = b.dataset.s;
-  $("#pressFilter").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  render();
+render();
 });
 render();
 
