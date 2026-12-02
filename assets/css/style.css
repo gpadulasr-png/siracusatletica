@@ -53,7 +53,8 @@ p{margin:0 0 1em}
 
 /* NAV */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;height:68px;padding-inline:max(3vw,16px);transition:background .3s,box-shadow .3s}
-.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:transparent;transition:background .3s,box-shadow .3s}
+.nav.scrolled::before{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:80%;font-size:22px;letter-spacing:-.01em;margin-inline-end:auto}
 .lap{width:38px;height:24px;flex:none}
 .lap rect{fill:none;stroke-width:3.5}
