@@ -22,8 +22,6 @@ const render = () => {
     </li>`).join("");
 };
 render();
-});
-render();
 
 /* Recensioni */
 {
