@@ -253,6 +253,13 @@ const toggleMenu = open => { menu.classList.toggle("open", open); burger.setAttr
 burger.addEventListener("click", () => toggleMenu(!menu.classList.contains("open")));
 menu.addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
 addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { toggleMenu(false); burger.focus(); } });
+{ /* menu a tendina "Altro" (desktop) */
+  const mb = $("#moreBtn"), mm = $("#moreMenu");
+  const setMore = open => { mm.hidden = !open; mb.setAttribute("aria-expanded", open); };
+  mb.addEventListener("click", e => { e.stopPropagation(); setMore(mm.hidden); if (!mm.hidden) mm.querySelector("a").focus(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".more")) setMore(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !mm.hidden) { setMore(false); mb.focus(); } });
+}
 const onScroll = () => {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   nav.classList.toggle("scrolled", y > 30);
@@ -261,7 +268,7 @@ const onScroll = () => {
 };
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-const links = [...document.querySelectorAll(".menu ol a")];
+const links = [...document.querySelectorAll(".menu ol a[href^=\"#\"]")];
 const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.hash === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
 links.forEach(a => { const s = $(a.hash); if (s) secIO.observe(s); });
 

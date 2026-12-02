@@ -34,6 +34,19 @@ $("#pressFilter").addEventListener("click", e => {
 });
 render();
 
+/* Recensioni */
+{
+  const R = S.reviews, ex = R.examples;
+  $("#revBanner").hidden = !ex;
+  $("#revList").innerHTML = R.items.map((r, n) => `
+    <li class="rev${ex ? " is-example" : ""}" style="--i:${n}">
+      ${ex ? `<span class="rev-tag">Esempio</span>` : ""}
+      <svg class="rev-q" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17Q0 3 15 0l2 5Q8 8 8 15h8v15ZM22 30V17q0-14 15-17l2 5q-9 3-9 10h8v15Z"/></svg>
+      <blockquote><p>${esc(r.text)}</p></blockquote>
+      <p class="rev-who"><strong>${esc(r.author)}</strong><span>${esc(r.role)}</span></p>
+    </li>`).join("");
+}
+
 const c = S.contacts;
 $("#footInfo").innerHTML = `<p><strong>${esc(S.club.name)}</strong><br>Atletica leggera a Siracusa dal ${S.club.founded}<br>Codice FIDAL ${esc(S.club.fidalCode.value)}<br>${esc(S.club.legalAddress.value)}</p><p><a href="tel:${esc(c.secretary.tel)}">Segreteria ${esc(c.secretary.phone)}</a></p>`;
 $("#footLegal").textContent = `© ${new Date().getFullYear()} ${S.club.name}.`;

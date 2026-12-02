@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dicono di noi — Siracusatletica</title>
-<meta name="description" content="Rassegna stampa della A.S.D. Siracusatletica: articoli di giornali e siti sportivi che raccontano risultati, eventi e attività della società.">
+<meta name="description" content="Cosa dicono della A.S.D. Siracusatletica atleti, famiglie e stampa: recensioni e articoli su risultati, eventi e attività.">
 <meta name="theme-color" content="#07904F">
 <meta property="og:title" content="Dicono di noi — Siracusatletica">
 <meta property="og:description" content="Gli articoli della stampa sulla Siracusatletica.">
@@ -28,14 +28,24 @@
   <section class="press-hero" aria-labelledby="press-title">
     <svg class="press-lanes" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H1440M0 90H1440M0 140H1440M0 190H1440"/><path class="press-runner" pathLength="1000" d="M0 115H1440"/></svg>
     <div class="wrap">
-      <p class="eyebrow">Rassegna stampa</p>
+      <p class="eyebrow">Siracusatletica</p>
       <h1 id="press-title">Dicono di noi</h1>
-      <p class="press-lead">Risultati, eventi e storie della Siracusatletica raccontati da giornali e siti sportivi.</p>
-      <p class="press-count" id="pressCount"></p>
+      <p class="press-lead">Atleti, famiglie e giornali raccontano la Siracusatletica.</p>
+      <nav class="press-jump" aria-label="In questa pagina"><a href="#recensioni">Gli atleti</a><a href="#stampa">La stampa</a></nav>
     </div>
   </section>
 
-  <section class="wrap press-body" aria-label="Articoli">
+  <section class="wrap rev-body" id="recensioni" aria-labelledby="rev-title">
+    <p class="eyebrow">Recensioni</p>
+    <h2 id="rev-title" class="press-h2">La voce degli atleti</h2>
+    <p class="rev-banner" id="revBanner" hidden>Recensioni di esempio: saranno sostituite con le recensioni reali di atleti e famiglie.</p>
+    <ul class="rev-grid" id="revList"></ul>
+  </section>
+
+  <section class="wrap press-body" id="stampa" aria-labelledby="stampa-title">
+    <p class="eyebrow">Rassegna stampa</p>
+    <h2 id="stampa-title" class="press-h2">Dicono di noi i giornali</h2>
+    <p class="press-count" id="pressCount"></p>
     <div class="press-filter" role="group" aria-label="Filtra per testata" id="pressFilter"></div>
     <ol class="press-list" id="pressList"></ol>
     <p class="press-note">Gli articoli appartengono alle rispettive testate e si aprono sul loro sito.</p>

@@ -163,6 +163,24 @@ window.SITE = {
     social: []         // aggiungere solo profili ufficiali verificati
   },
 
+  /* ---- Recensioni (pagina stampa.html) ------------------------------
+     examples: true = testi SEGNAPOSTO, mostrati con l'etichetta "Esempio".
+     Per pubblicare recensioni reali: sostituire gli items (con consenso
+     dell'autore; per i minori, del genitore) e impostare examples: false.
+     author: nome come l'autore vuole apparire (es. "Marco R."), role:
+     atleta/genitore + gruppo. Niente dati personali oltre a questi.      */
+  reviews: {
+    examples: true,
+    items: [
+      { author: "Nome Cognome", role: "Atleta · mezzofondo", text: "Testo di esempio. Qui andrà l'esperienza di un atleta: come si è trovato in squadra, gli allenamenti, le gare." },
+      { author: "Nome Cognome", role: "Genitore · gruppo 6-11 anni", text: "Testo di esempio. Qui andrà il racconto di un genitore: l'ambiente, gli istruttori, i progressi del figlio o della figlia." },
+      { author: "Nome Cognome", role: "Atleta · pre-agonistica", text: "Testo di esempio. Qui andrà la testimonianza di un ragazzo o una ragazza del gruppo 12-17 anni." },
+      { author: "Nome Cognome", role: "Genitore · gruppo 4-5 anni", text: "Testo di esempio. Qui andrà l'esperienza di una famiglia con un bambino ai primi passi nello sport." },
+      { author: "Nome Cognome", role: "Atleta master", text: "Testo di esempio. Qui andrà il punto di vista di un atleta adulto che si allena con la società." },
+      { author: "Nome Cognome", role: "Ex atleta", text: "Testo di esempio. Qui andrà il ricordo di chi è cresciuto in pista con la Siracusatletica." }
+    ]
+  },
+
   /* ---- Dicono di noi (pagina stampa.html) ----------------------------
      Solo articoli reali con link. date: "AAAA-MM-GG" oppure null.
      status "verificare" = titolo/data ricavati dal link, da controllare. */
