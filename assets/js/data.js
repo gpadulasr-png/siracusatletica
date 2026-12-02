@@ -12,7 +12,8 @@
 window.SITE = {
   settings: {
     showStatusBadges: true,   // false in produzione
-    season: "2026-2027"       // stagione sportiva in corso
+    season: "2026-2027",      // stagione sportiva in corso
+    showRaces: false          // sezione "Il tabellone" (gare, risultati, Festival): true per mostrarla
   },
 
   club: {

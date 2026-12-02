@@ -13,6 +13,8 @@ const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURI
 const COL = { lime: ["#AAC80C", "#6f8300"], green: ["#07904F", "#07904F"], blue: ["#147089", "#147089"] };
 const pathOf = age => S.paths.find(p => age >= p.from && age <= p.to);
 const state = { age: null, day: null, gender: "all" };
+if (!S.settings.showRaces) document.querySelectorAll('[data-sec="gare"]').forEach(e => e.remove());
+else $("#gare").hidden = false;
 
 /* Stadium (pista) path: parte dal traguardo, senso antiorario */
 const stadium = (cx, cy, L, R) =>
