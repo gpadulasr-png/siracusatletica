@@ -515,3 +515,13 @@ tr.cx td:nth-child(2){text-decoration:line-through}
 .rr .mark{font-size:22px;margin-top:8px}
 @media(max-width:560px){.gold{grid-template-columns:52px minmax(0,1fr);padding:20px}.medal{width:52px;height:68px}.gold .mark{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.gold,.rr{animation:none}.medal{transition:none}}
+
+/* Hero su schermi verticali: la pista resta sullo sfondo e non attraversa il titolo */
+@media (max-aspect-ratio:1/1), (max-width:760px){
+  .hero-track .trk-runner,.hero-track .trk-runner2,.hero-track .trk-num{display:none}
+  .hero-track{opacity:.55}
+}
+@media (min-aspect-ratio:1/1) and (min-width:761px){
+  .hero-track{left:50%}
+  .speed{display:none}
+}

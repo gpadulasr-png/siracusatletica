@@ -21,6 +21,9 @@ const stadium = (cx, cy, L, R) =>
   `M${cx + L / 2} ${cy + R} A${R} ${R} 0 0 0 ${cx + L / 2} ${cy - R} L${cx - L / 2} ${cy - R} A${R} ${R} 0 0 0 ${cx - L / 2} ${cy + R} Z`;
 
 /* ---------- HERO ---------- */
+{ const wide = matchMedia("(min-aspect-ratio:1/1) and (min-width:761px)"), svg = $("#heroTrack");
+  const fit = () => svg.setAttribute("preserveAspectRatio", wide.matches ? "xMinYMid slice" : "xMidYMid slice");
+  fit(); wide.addEventListener("change", fit); }
 $("#hero-title").innerHTML = S.hero.claim.map(l => `<span><b>${esc(l)}</b></span>`).join("");
 $("#heroLead").textContent = S.hero.lead;
 if (S.hero.image) $("#heroPhoto").innerHTML = `<img src="${esc(S.hero.image)}" alt="${esc(S.hero.imageAlt)}" fetchpriority="high">`;
