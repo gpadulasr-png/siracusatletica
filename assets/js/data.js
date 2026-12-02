@@ -70,15 +70,15 @@ window.SITE = {
     { id: "baby", name: "Baby e attività motoria di base", from: 4, to: 5, color: "lime",
       text: "Primi approcci al movimento e allo sport, attraverso il gioco.",
       focus: ["Coordinazione", "Gioco", "Movimento", "Capacità motorie di base", "Socializzazione"],
-      image: null, imageAlt: "Bambini di 4-5 anni durante un'attività motoria" },
+      image: "assets/img/percorso-4-5.webp", imageAlt: "Bambini di 4-5 anni durante un'attività motoria" },
     { id: "avviamento", name: "Avviamento all'atletica", from: 6, to: 11, color: "green",
       text: "Scoperta delle specialità dell'atletica e sviluppo delle capacità motorie.",
       focus: ["Corsa", "Salti", "Lanci", "Coordinazione", "Velocità", "Agilità", "Gioco e apprendimento"],
-      image: null, imageAlt: "Bambini di 6-11 anni in pista" },
+      image: "assets/img/percorso-6-11.webp", imageAlt: "Bambini di 6-11 anni in pista" },
     { id: "preago", name: "Pre-agonistica", from: 12, to: 17, color: "blue",
       text: "Preparazione e consolidamento delle capacità atletiche, verso le prime competizioni.",
       focus: ["Sviluppo tecnico", "Preparazione atletica", "Resistenza", "Velocità", "Tecnica delle specialità", "Avvicinamento alle competizioni"],
-      image: null, imageAlt: "Ragazzi di 12-17 anni durante un allenamento" }
+      image: "assets/img/percorso-12-17.webp", imageAlt: "Ragazzi di 12-17 anni durante un allenamento" }
   ],
 
   /* ---- Corsi e orari ------------------------------------------------

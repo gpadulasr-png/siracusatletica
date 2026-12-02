@@ -54,7 +54,7 @@ Prima di andare online: impostare `settings.showStatusBadges: false`.
 | Email | verificare | ricevuto "sr248@fidalit", FIDAL riporta "SR248fidal.it": NON pubblicata |
 | Telefoni segreteria e DT | società | |
 | Promozione "porta un amico" | storica | `active: false` |
-| Foto | mancante | segnaposto visibili |
+| Foto | parziale | percorsi 4-5, 6-11, 12-17 inserite; hero, sedi, festival mancanti |
 
 ## Pubblicazione su Vercel
 
