@@ -26,7 +26,8 @@ window.SITE = {
       { year: "2012", text: "Fondazione della società a Siracusa", status: "societa" },
       { year: "2013", text: "Realtà di riferimento dell'atletica siciliana dal 2013", status: "societa" },
       { year: "2023", text: "3ª squadra Under 18 in Italia — 2023", status: "societa" }
-    ]
+    ],
+    founders: ["Salvatore Dell'Aquila", "Carmelo Padula", "Santo Burgio", "Luciano Mica", "Carlo Rovella"]
   },
 
   hero: {
@@ -161,6 +162,32 @@ window.SITE = {
     technical: { label: "Direttore tecnico", name: "Salvatore Dell'Aquila", phone: "339 802 3553", tel: "+393398023553", status: "societa" },
     email: { value: null, status: "verificare", note: "Ricevuto 'sr248@fidalit'; la scheda FIDAL riporta 'SR248fidal.it'. Non pubblicato finché non verificato." },
     social: []         // aggiungere solo profili ufficiali verificati
+  },
+
+  /* ---- I nostri campioni (pagina campioni.html) ---------------------
+     national = titoli italiani (medaglia d'oro), regional = primati
+     regionali (simbolo "RR"). mark: tempo o misura, es. "1:52.30" o
+     "15,20 m" — null finché non comunicato (non viene mostrato).        */
+  champions: {
+    national: [
+      { athlete: "Wilson Marquez",           event: "800 m indoor",     category: "Juniores", year: 2019, mark: null },
+      { athlete: "Wilson Marquez",           event: "Cross corto",      category: "Promesse", year: 2021, mark: null },
+      { athlete: "Krystian Marcel Sztandera", event: "Lancio del disco", category: "Allievi",  year: 2018, mark: null, note: "Campionati studenteschi" },
+      { athlete: "Luca Cavazzuti",           event: "1000 m",           category: "Cadetti",  year: 2022, mark: null }
+    ],
+    regional: [
+      { event: "200 m ostacoli",     athletes: ["Corrado Cugno"], mark: null },
+      { event: "1000 m",             athletes: ["Wilson Marquez"], mark: null },
+      { event: "1000 m",             athletes: ["Luca Cavazzuti"], mark: null },
+      { event: "1200 m siepi",       athletes: ["Viviana Salonia"], mark: null },
+      { event: "1200 m siepi",       athletes: ["Luca Cavazzuti"], mark: null },
+      { event: "Staffetta 3×1000",   athletes: ["Savarino", "Padula", "Marquez"], mark: null },
+      { event: "Staffetta 3×1000",   athletes: ["Laura D'Orio", "Assunta Coletta", "Salonia"], mark: null },
+      { event: "Staffetta svedese",  athletes: ["Miriam Miceli", "Giulia Ranieri", "Vanessa Rosa", "Carla Cannata"], mark: null },
+      { event: "Esathlon",           athletes: ["Goodluck Osaro"], mark: null },
+      { event: "Getto del peso",     athletes: ["Krystian Sztandera"], mark: null },
+      { event: "Lancio del disco",   athletes: ["Krystian Sztandera"], mark: null }
+    ]
   },
 
   /* ---- Recensioni (pagina stampa.html) ------------------------------

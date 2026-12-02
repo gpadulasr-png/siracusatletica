@@ -160,6 +160,16 @@ p{margin:0 0 1em}
 .ms::before{content:"";position:absolute;top:6px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--green)}
 .ms b{display:block;font-size:clamp(36px,4.5vw,58px);font-weight:900;font-stretch:66%;line-height:1;margin-bottom:6px}
 .ms p{color:var(--muted);font-size:16px}
+.founders-wrap{margin-top:clamp(56px,8vw,110px)}
+.founders{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.founders li{position:relative;padding:22px 18px 26px;background:var(--bg2);display:flex;flex-direction:column;gap:4px;border-inline-end:2px solid #fff;overflow:hidden}
+.founders li:last-child{border-inline-end:0}
+.founders li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.founders li:hover::after{transform:none}
+.fd-lane{font-weight:900;font-stretch:62%;font-size:46px;line-height:.9;color:var(--green);margin-bottom:10px}
+.fd-name{font-weight:800;font-size:19px;line-height:1.2;font-stretch:90%}
+.fd-role{font-size:13.5px;color:var(--muted);font-weight:600}
+@media(max-width:860px){.founders{grid-template-columns:1fr}.founders li{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-inline-end:0;border-bottom:2px solid #fff;padding:16px 18px}.fd-lane{font-size:32px;margin:0;width:28px}.fd-role{flex-basis:100%;padding-inline-start:42px}}
 .values-wrap{margin-top:clamp(56px,8vw,110px)}
 .values-title{margin-bottom:18px}
 .lanes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
@@ -475,3 +485,28 @@ tr.cx td:nth-child(2){text-decoration:line-through}
 .press-note{color:var(--muted);font-size:14px;margin-top:26px}
 @media(max-width:700px){.press-item a{grid-template-columns:1fr;grid-template-areas:"meta" "title" "go";padding-inline:18px 8px}.press-go{justify-self:start;margin-top:4px}.press-hero{padding-top:120px}}
 @media(prefers-reduced-motion:reduce){.press-lanes .press-runner,.press-item,.rev{animation:none}}
+
+/* PAGINA "I NOSTRI CAMPIONI" */
+.champ-body{padding-block:64px 20px}
+.champ-body:last-of-type{padding-bottom:90px}
+.gold-list{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
+.gold{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,#fffaf0,#fff 60%);border:1.5px solid #efe0b3;animation:pressIn .5s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+.medal{width:64px;height:84px;transition:transform .5s var(--ease)}
+.gold:hover .medal{transform:rotate(-8deg) scale(1.05)}
+.gold-title{margin:0 0 4px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#9a7417}
+.gold h3{font-weight:900;font-stretch:80%;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
+.gold-ev{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+.gold-ev strong{color:var(--ink)}
+.mark{margin:0;font-weight:900;font-stretch:70%;font-size:28px;color:var(--green);font-variant-numeric:tabular-nums}
+.rr-legend{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;margin:10px 0 26px}
+.rr-tag{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;letter-spacing:.06em;color:#fff;background:var(--blue);border-radius:6px;padding:4px 9px 4px 4px;line-height:1}
+.rr-tag i{width:16px;height:16px;border-radius:3px;background:conic-gradient(#fff 0 25%,var(--ink) 0 50%,#fff 0 75%,var(--ink) 0) 0 0/8px 8px}
+.rr-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.rr{position:relative;padding:20px 20px 22px;background:var(--bg2);border-radius:14px;overflow:hidden;animation:pressIn .5s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+.rr::before{content:"";position:absolute;top:0;right:0;width:10px;height:100%;background:conic-gradient(var(--line) 0 25%,#fff 0 50%,var(--line) 0 75%,#fff 0) 0 0/10px 10px}
+.rr .rr-tag{margin-bottom:14px}
+.rr-ev{margin:0;font-weight:900;font-stretch:75%;font-size:26px;line-height:1.05;text-transform:uppercase;color:var(--blue)}
+.rr-who{margin:8px 0 0;font-weight:700;font-size:16px;padding-inline-end:14px}
+.rr .mark{font-size:22px;margin-top:8px}
+@media(max-width:560px){.gold{grid-template-columns:52px minmax(0,1fr);padding:20px}.medal{width:52px;height:68px}.gold .mark{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.gold,.rr{animation:none}.medal{transition:none}}
