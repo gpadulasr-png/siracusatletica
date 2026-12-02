@@ -8,10 +8,8 @@ const badge = st => (S.settings.showStatusBadges && st && st !== "confermato") ?
 const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" }) : "";
 
 const items = [...S.press].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-const sources = [...new Set(items.map(i => i.source))];
 const render = () => {
   const list = items;
-  $("#pressCount").textContent = `${items.length} articoli · ${sources.length} testate`;
   $("#pressList").innerHTML = list.map((i, n) => `
     <li class="press-item" style="--i:${n}">
       <a href="${esc(i.url)}" target="_blank" rel="noopener">
