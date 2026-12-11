@@ -147,7 +147,7 @@ function renderDay() {
     const here = list.filter(c => start(c) === t), ends = [...new Set(here.map(end))], one = ends.length === 1 && ends[0];
     return `<div class="slot"><div class="slot-time">${esc(t)}${one ? `<small>fino alle ${esc(one)}</small>` : ""}</div><div class="slot-list">${here.map(c => {
       const known = c.from != null, p = known ? pathOf(c.from) : null, dim = known && state.age != null && !(state.age >= c.from && state.age <= c.to);
-      const info = [known ? `${c.from}–${c.to} anni` : "Età da definire", !one && end(c) ? `fino alle ${end(c)}` : ""].filter(Boolean).map(esc).join(" · ");
+      const info = [known ? `${c.from}–${c.to} anni` : "", !one && end(c) ? `fino alle ${end(c)}` : ""].filter(Boolean).map(esc).join(" · ");
       return `<div class="course${dim ? " dim" : ""}" style="--c:${p ? COL[p.color][0] : "#5B6764"}"><b>${esc(c.name)}</b><span>${info}</span></div>`;
     }).join("")}</div></div>`;
   }).join("");
