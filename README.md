@@ -46,7 +46,7 @@ Prima di andare online: impostare `settings.showStatusBadges: false`.
 | Presidente Salvatore Dell'Aquila, Via Ticino 8, codice SR248 | confermato | scheda FIDAL |
 | Direttore tecnico Salvatore Dell'Aquila | società | |
 | Allenatori (velocità, ostacoli e salti, lanci CT, lanci e salti PA) | società | |
-| Orari corsi 2026-2027 | società | età di Baby/Cuccioli/Eso/Promo dalla stagione 2023-24; Gruppo sperimentale MD Sicily School: età e orario di fine mancanti |
+| Orari corsi 2026-2027 | società | età confermate; Gruppo sperimentale MD Sicily School: età e orario di fine mancanti |
 | Campo Scuola Pippo Di Natale, Via A. Murri 4 | società | |
 | Sedi Porte Aperte Sport (Siracusa, Floridia, Melilli) | verificare | denominazioni e validità della collaborazione |
 | Specialità praticate | società | tutte: indoor, outdoor, cross, fuori stadio |

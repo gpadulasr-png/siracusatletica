@@ -98,8 +98,7 @@ window.SITE = {
     season: "2026-2027",
     confirmed: true,
     venue: "Campo Scuola Pippo Di Natale",
-    // from/to: età. Per Baby, Cuccioli, Eso e Promo sono le fasce usate dalla
-    // società nella stagione 2023-2024 (da confermare). null = età da definire.
+    // from/to: età (confermate dalla società per il 2026-2027). null = età da definire.
     // time: "HH:MM-HH:MM", oppure solo "HH:MM" se è noto solo l'inizio.
     courses: [
       { name: "Baby",     from: 4,  to: 5,  days: ["Lun", "Mer"],        time: "16:15-17:15" },
