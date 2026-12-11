@@ -41,20 +41,20 @@ Prima di andare online: impostare `settings.showStatusBadges: false`.
 | Fondazione 2012 | società | |
 | Riferimento atletica siciliana dal 2013 | società | |
 | 3ª squadra Under 18 in Italia — 2023 | società | manca la denominazione esatta della classifica |
-| Atleti: 122 (83 U / 39 D) | verificare | scheda FIDAL consultata il 01/12/2026; il brief riportava 120 (83/37) |
+| Atleti tesserati | TBD | `stats.pending: true`: il sito mostra "TBD" fino ai tesserati 2027 |
 | Distribuzione per categoria | verificare | da scheda FIDAL; Esordienti e Master raggruppati dai codici categoria |
 | Presidente Salvatore Dell'Aquila, Via Ticino 8, codice SR248 | confermato | scheda FIDAL |
 | Direttore tecnico Salvatore Dell'Aquila | società | |
-| Allenatori | mancante | |
-| Orari corsi | verificare | stagione 2023-2024, mostrati come riferimento storico |
-| Campo Scuola Pippo Di Natale | società | indirizzo mancante; link Maps per nome |
+| Allenatori (velocità, ostacoli e salti, lanci CT, lanci e salti PA) | società | |
+| Orari corsi 2026-2027 | società | età di Baby/Cuccioli/Eso/Promo dalla stagione 2023-24; Gruppo sperimentale MD Sicily School: età e orario di fine mancanti |
+| Campo Scuola Pippo Di Natale, Via A. Murri 4 | società | |
 | Sedi Porte Aperte Sport (Siracusa, Floridia, Melilli) | verificare | denominazioni e validità della collaborazione |
-| Specialità del mezzofondo praticate | verificare | `middleDistance.practiced` |
+| Specialità praticate | società | tutte: indoor, outdoor, cross, fuori stadio |
 | Manifestazioni a Siracusa | confermato | scheda FIDAL, anno non indicato in fonte |
 | 12° Festival del Mezzofondo (28/03) | confermato | anno non indicato; risultati mancanti |
-| Email | verificare | ricevuto "sr248@fidalit", FIDAL riporta "SR248fidal.it": NON pubblicata |
+| Email sr248@fidal.it, PEC siracusatletica@pec.it | società | |
 | Telefoni segreteria e DT | società | |
-| Promozione "porta un amico" | storica | `active: false` |
+| Convenzione SB Setec (10% quote mensili) | società | attiva 2026-2027; "porta un amico" storica, `active: false` |
 | Foto | parziale | percorsi 4-5, 6-11, 12-17 inserite; hero, sedi, festival mancanti |
 
 ## Pubblicazione su Vercel

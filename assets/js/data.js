@@ -42,8 +42,11 @@ window.SITE = {
 
   staff: [
     { role: "Presidente", name: "Salvatore Dell'Aquila", status: "confermato" },
-    { role: "Direttore tecnico", name: "Salvatore Dell'Aquila", status: "societa" }
-    // Aggiungere gli allenatori: { role: "Allenatore settore giovanile", name: "...", status: "societa" }
+    { role: "Direttore tecnico e mezzofondo", name: "Salvatore Dell'Aquila", status: "societa" },
+    { role: "Velocità", name: "Pasquale Aparo", status: "societa" },
+    { role: "Ostacoli e salti", name: "Sebastiano Ippolito", status: "societa" },
+    { role: "Lanci · Area Catania", name: "Dario Nocita", status: "societa" },
+    { role: "Lanci e salti · Area Palermo", name: "Leonardo D'Orio e Nino Viola", status: "societa" }
   ],
 
   /* ---- Statistiche atleti ------------------------------------------
@@ -55,6 +58,10 @@ window.SITE = {
     sourceUrl: "https://www.fidal.it/societa/Siracusatletica/SR248",
     checkedOn: "01/12/2026",
     status: "verificare",
+    // pending: true = numero in aggiornamento (tesserati 2027): il sito mostra "TBD"
+    // e nasconde i grafici. Con i nuovi dati: aggiornare categories e mettere false.
+    pending: true,
+    pendingLabel: "atleti tesserati 2027 · dato in aggiornamento",
     categories: [
       { name: "Esordienti", ages: "6-11",  m: 32, f: 9,  youth: true },
       { name: "Ragazzi",    ages: "12-13", m: 9,  f: 8,  youth: true },
@@ -88,25 +95,26 @@ window.SITE = {
      stagione indicata in "season". Con false il sito mostra gli orari
      come archivio e invita a contattare la segreteria.                  */
   schedule: {
-    season: "2023-2024",
-    confirmed: false,
+    season: "2026-2027",
+    confirmed: true,
     venue: "Campo Scuola Pippo Di Natale",
+    // from/to: età. Per Baby, Cuccioli, Eso e Promo sono le fasce usate dalla
+    // società nella stagione 2023-2024 (da confermare). null = età da definire.
+    // time: "HH:MM-HH:MM", oppure solo "HH:MM" se è noto solo l'inizio.
     courses: [
-      { name: "Baby",       from: 4,  to: 5,  days: ["Lun", "Ven"],        time: "16:15-17:15" },
-      { name: "Cuccioli 1", from: 6,  to: 8,  days: ["Lun", "Mer", "Ven"], time: "16:15-17:15" },
-      { name: "Eso 1",      from: 9,  to: 11, days: ["Lun", "Mer", "Ven"], time: "16:15-17:15" },
-      { name: "Cuccioli 2", from: 6,  to: 8,  days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
-      { name: "Eso 2",      from: 9,  to: 11, days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
-      { name: "Promo 1",    from: 12, to: 15, days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
-      { name: "Promo 2",    from: 12, to: 15, days: ["Lun", "Ven"],        time: "18:30-19:30" },
-      { name: "Pre-Ago",    from: 13, to: 17, days: ["Lun", "Mer", "Ven"], time: "18:30-19:30" }
+      { name: "Baby",     from: 4,  to: 5,  days: ["Lun", "Mer"],        time: "16:15-17:15" },
+      { name: "Eso",      from: 9,  to: 11, days: ["Lun", "Mer", "Ven"], time: "17:00-18:00" },
+      { name: "Cuccioli", from: 6,  to: 8,  days: ["Lun", "Mer", "Ven"], time: "17:30-18:30" },
+      { name: "Promo",    from: 12, to: 15, days: ["Lun", "Mer", "Ven"], time: "18:15-19:30" },
+      { name: "Gruppo sperimentale MD Sicily School", from: null, to: null, days: ["Lun", "Ven"], time: "18:15" },
+      { name: "Gruppo sperimentale MD Sicily School", from: null, to: null, days: ["Mar", "Gio"], time: "17:15" }
     ]
   },
 
   /* ---- Sedi (nessuna coordinata inventata: link di ricerca Maps) ---- */
   venues: [
-    { name: "Campo Scuola Pippo Di Natale", town: "Siracusa", address: null, role: "Sede dei corsi di atletica leggera",
-      main: true, status: "societa", mapsQuery: "Campo Scuola Pippo Di Natale Siracusa", image: null },
+    { name: "Campo Scuola Pippo Di Natale", town: "Siracusa", address: "Via A. Murri 4", role: "Sede dei corsi di atletica leggera",
+      main: true, status: "societa", mapsQuery: "Campo Scuola Pippo Di Natale Via A. Murri 4 Siracusa", image: null },
     { name: "I.C. Lombardo Radice", town: "Siracusa", address: "Via Archia", role: "Progetto Porte Aperte Sport",
       status: "verificare", mapsQuery: "Istituto Comprensivo Lombardo Radice Via Archia Siracusa" },
     { name: "I.C. Salvatore Quasimodo", town: "Floridia", address: "Viale Vittorio Veneto", role: "Progetto Porte Aperte Sport",
@@ -122,7 +130,8 @@ window.SITE = {
     claim: "Il mezzofondo è l'arte di trovare il proprio ritmo.",
     distances: [800, 1500, 3000, 5000],
     practiced: null,
-    status: "verificare"
+    practicedText: "La società pratica tutte le specialità dell'atletica leggera: indoor, outdoor, cross e corse fuori stadio.",
+    status: "societa"
   },
 
   /* ---- Manifestazioni (fonte: scheda FIDAL, anno non indicato) ----- */
@@ -154,6 +163,7 @@ window.SITE = {
 
   /* ---- Promozioni: active true solo per iniziative in corso --------- */
   promotions: [
+    { title: "Convenzione SB Setec", text: "10% di sconto sulle quote mensili per i dipendenti della SB Setec e le loro famiglie.", active: true, season: "2026-2027" },
     { title: "Porta un amico", text: "Iscrizione gratuita a tutti i tesserati che portano un nuovo iscritto.", active: false, note: "Promozione autunnale storica, non attiva" }
   ],
 
@@ -161,7 +171,8 @@ window.SITE = {
   contacts: {
     secretary: { label: "Segreteria", phone: "392 607 0708", tel: "+393926070708", status: "societa" },
     technical: { label: "Direttore tecnico", name: "Salvatore Dell'Aquila", phone: "339 802 3553", tel: "+393398023553", status: "societa" },
-    email: { value: null, status: "verificare", note: "Ricevuto 'sr248@fidalit'; la scheda FIDAL riporta 'SR248fidal.it'. Non pubblicato finché non verificato." },
+    email: { value: "sr248@fidal.it", status: "societa" },
+    pec: { value: "siracusatletica@pec.it", status: "societa" },
     social: []         // aggiungere solo profili ufficiali verificati
   },
 

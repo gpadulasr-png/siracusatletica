@@ -43,7 +43,7 @@ const ms = S.club.milestones;
 $("#heroStrip").innerHTML = [
   ["2012", "anno di fondazione"],
   ["3ª", `squadra Under 18 in Italia — 2023 ${badge(ms[2].status)}`],
-  [String(total), `atleti tesserati · FIDAL, ${esc(S.stats.checkedOn)} ${badge(S.stats.status)}`]
+  S.stats.pending ? ["TBD", esc(S.stats.pendingLabel)] : [String(total), `atleti tesserati · FIDAL, ${esc(S.stats.checkedOn)} ${badge(S.stats.status)}`]
 ].map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${b}</span></li>`).join("");
 
 /* ---------- CHI SIAMO ---------- */
@@ -52,11 +52,17 @@ $("#founders").innerHTML = S.club.founders.map((n, i) => { const pres = n === S.
   return `<li${pres ? ' class="fd-pres"' : ""}><span class="fd-lane" aria-hidden="true">${i + 1}</span><span class="fd-name">${esc(n)}</span>${pres ? `<span class="fd-role">Presidente</span>` : ""}</li>`; }).join("");
 $("#values").innerHTML = S.values.map((v, i) => `<li class="reveal"><span class="ln">${i + 1}</span><span class="lv">${esc(v)}</span><span class="la" aria-hidden="true">→</span></li>`).join("");
 $("#staff").innerHTML = S.staff.map(p => `<li><span><small>${esc(p.role)}</small><br><strong>${esc(p.name)}</strong></span>${badge(p.status)}</li>`).join("")
-  + (S.settings.showStatusBadges ? `<li><span><small>Allenatori</small><br><strong>Staff tecnico da completare</strong></span>${badge("mancante")}</li>` : "");
+;
 
 /* ---------- NUMERI ---------- */
+if (S.stats.pending) {
+  $("#totalCount").removeAttribute("data-count"); $("#totalCount").textContent = "TBD";
+  $(".mega-label").textContent = S.stats.pendingLabel;
+  $(".stats-grid").classList.add("pending");
+} else {
 $("#totalCount").dataset.count = total;
 $("#totalCount").textContent = reduce ? total : 0;
+}
 {
   const svg = $("#genderRing"), d = stadium(110, 70, 100, 52), pm = Math.round(men / total * 1000) / 10, pf = Math.round((100 - pm) * 10) / 10;
   svg.insertAdjacentHTML("beforeend",
@@ -88,7 +94,7 @@ function setGender(g) {
 }
 $("#catFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setGender(b.dataset.k); });
 renderCats();
-$("#statsSource").innerHTML = `Fonte: <a href="${esc(S.stats.sourceUrl)}" rel="noopener">${esc(S.stats.source)}</a>, consultata il ${esc(S.stats.checkedOn)}. Fasce d'età indicative. ${badge(S.stats.status)}`;
+$("#statsSource").innerHTML = S.stats.pending ? `Il numero di atleti sarà aggiornato con i tesserati della stagione 2027.` : `Fonte: <a href="${esc(S.stats.sourceUrl)}" rel="noopener">${esc(S.stats.source)}</a>, consultata il ${esc(S.stats.checkedOn)}. Fasce d'età indicative. ${badge(S.stats.status)}`;
 
 /* ---------- PERCORSO ---------- */
 {
@@ -97,7 +103,7 @@ $("#statsSource").innerHTML = `Fonte: <a href="${esc(S.stats.sourceUrl)}" rel="n
   $("#ages").innerHTML = h;
   $("#ages").addEventListener("click", e => { const b = e.target.closest(".age"); if (b) setAge(+b.dataset.age === state.age ? null : +b.dataset.age); });
 }
-function coursesFor(from, to) { return S.schedule.courses.filter(c => c.from <= to && c.to >= from); }
+function coursesFor(from, to) { return S.schedule.courses.filter(c => c.from != null && c.from <= to && c.to >= from); }
 function renderStages() {
   const sel = state.age != null ? pathOf(state.age) : null;
   $("#stages").classList.toggle("has-sel", !!sel);
@@ -134,13 +140,15 @@ renderStages();
 }
 function renderDay() {
   const list = S.schedule.courses.filter(c => c.days.includes(state.day));
-  const times = [...new Set(list.map(c => c.time))].sort();
+  const start = c => c.time.split("-")[0], end = c => c.time.split("-")[1];
+  const times = [...new Set(list.map(start))].sort();
   $("#dayBoard").setAttribute("aria-labelledby", "tab-" + state.day);
   $("#dayBoard").innerHTML = times.map(t => {
-    const [a, b] = t.split("-");
-    return `<div class="slot"><div class="slot-time">${esc(a)}<small>fino alle ${esc(b)}</small></div><div class="slot-list">${list.filter(c => c.time === t).map(c => {
-      const p = pathOf(c.from), dim = state.age != null && !(state.age >= c.from && state.age <= c.to);
-      return `<div class="course${dim ? " dim" : ""}" style="--c:${COL[p.color][0]}"><b>${esc(c.name)}</b><span>${c.from}–${c.to} anni</span></div>`;
+    const here = list.filter(c => start(c) === t), ends = [...new Set(here.map(end))], one = ends.length === 1 && ends[0];
+    return `<div class="slot"><div class="slot-time">${esc(t)}${one ? `<small>fino alle ${esc(one)}</small>` : ""}</div><div class="slot-list">${here.map(c => {
+      const known = c.from != null, p = known ? pathOf(c.from) : null, dim = known && state.age != null && !(state.age >= c.from && state.age <= c.to);
+      const info = [known ? `${c.from}–${c.to} anni` : "Età da definire", !one && end(c) ? `fino alle ${end(c)}` : ""].filter(Boolean).map(esc).join(" · ");
+      return `<div class="course${dim ? " dim" : ""}" style="--c:${p ? COL[p.color][0] : "#5B6764"}"><b>${esc(c.name)}</b><span>${info}</span></div>`;
     }).join("")}</div></div>`;
   }).join("");
   $("#ageFilterNote").textContent = state.age != null ? `In evidenza i corsi per ${state.age} anni. Sede: ${S.schedule.venue}.` : `Seleziona un'età nel percorso per evidenziare i corsi adatti. Sede: ${S.schedule.venue}.`;
@@ -150,7 +158,7 @@ renderDay();
 /* ---------- SEDI ---------- */
 {
   const main = S.venues.find(v => v.main), others = S.venues.filter(v => !v.main);
-  $("#venueMain").innerHTML = `${img(main.image, main.name)}<div class="vm-body"><h3>${esc(main.name)}</h3><p>${esc(main.town)} · ${esc(main.role)} ${badge(main.status)}</p><a class="btn" href="${maps(main.mapsQuery)}" target="_blank" rel="noopener">Indicazioni stradali <b aria-hidden="true">→</b></a></div>`;
+  $("#venueMain").innerHTML = `${img(main.image, main.name)}<div class="vm-body"><h3>${esc(main.name)}</h3><p>${main.address ? esc(main.address) + ", " : ""}${esc(main.town)} · ${esc(main.role)} ${badge(main.status)}</p><a class="btn" href="${maps(main.mapsQuery)}" target="_blank" rel="noopener">Indicazioni stradali <b aria-hidden="true">→</b></a></div>`;
   $("#venueList").innerHTML = others.map(v => `<li><span class="town">${esc(v.town)}</span><h3>${esc(v.name)}</h3><p>${esc(v.address || "Indirizzo da completare")} · ${esc(v.role)} ${badge(v.status)}</p><a href="${maps(v.mapsQuery)}" target="_blank" rel="noopener">Apri in Maps →</a></li>`).join("");
   const pos = { Melilli: [175, 70], Floridia: [80, 250], Siracusa: [310, 262] };
   const towns = [...new Set(S.venues.map(v => v.town))];
@@ -172,7 +180,7 @@ renderDay();
 {
   const md = S.middleDistance, words = md.claim.split(" ");
   $("#mid-title").innerHTML = words.map(w => /ritmo/i.test(w) ? `<em>${esc(w)}</em>` : esc(w)).join(" ");
-  $("#midNote").innerHTML = md.practiced ? `Specialità praticate: ${md.practiced.map(d => esc(d) + " m").join(", ")}.` : `Distanze del mezzofondo in pista. Specialità praticate dalla società in verifica. ${badge(md.status)}`;
+  $("#midNote").innerHTML = md.practicedText ? `${esc(md.practicedText)} ${badge(md.status)}` : md.practiced ? `Specialità praticate: ${md.practiced.map(d => esc(d) + " m").join(", ")}.` : `Distanze del mezzofondo in pista. Specialità praticate dalla società in verifica. ${badge(md.status)}`;
   const cx = 200, cy = 120, L = 170, R = 78, d = stadium(cx, cy, L, R);
   $("#lapTrack").insertAdjacentHTML("beforeend",
     `<path class="lt-surface" d="${d}"/>${[-18, -9, 9, 18].map(o => `<path class="lt-lane" d="${stadium(cx, cy, L, R + o)}"/>`).join("")}
@@ -246,8 +254,8 @@ $("#resultRows").innerHTML = S.results.length ? S.results.map(r => `<tr><td clas
   $("#calls").innerHTML = [c.secretary, c.technical].map(p => `<a class="call reveal" href="tel:${esc(p.tel)}"><span class="call-role">${esc(p.label)} ${badge(p.status)}</span><span class="call-num">${esc(p.phone)}</span><span class="call-name">${esc(p.name || "Iscrizioni, corsi e orari")}</span><span class="call-go" aria-hidden="true">↗</span></a>`).join("");
   const main = S.venues.find(v => v.main);
   $("#contactExtra").innerHTML = `
-    <div><h3>Come raggiungerci</h3><p>${esc(main.name)}, ${esc(main.town)}. <a href="${maps(main.mapsQuery)}" target="_blank" rel="noopener">Indicazioni stradali</a></p></div>
-    <div><h3>Email</h3><p>${c.email.value ? `<a href="mailto:${esc(c.email.value)}">${esc(c.email.value)}</a>` : "Indirizzo in aggiornamento: nel frattempo chiamaci."} ${badge(c.email.status)}</p></div>
+    <div><h3>Come raggiungerci</h3><p>${esc(main.name)}, ${main.address ? esc(main.address) + ", " : ""}${esc(main.town)}. <a href="${maps(main.mapsQuery)}" target="_blank" rel="noopener">Indicazioni stradali</a></p></div>
+    <div><h3>Email</h3><p>${c.email.value ? `<a href="mailto:${esc(c.email.value)}">${esc(c.email.value)}</a>` : "Indirizzo in aggiornamento: nel frattempo chiamaci."} ${badge(c.email.status)}</p>${c.pec?.value ? `<p><small>PEC</small> <a href="mailto:${esc(c.pec.value)}">${esc(c.pec.value)}</a></p>` : ""}</div>
     <div><h3>Sede legale</h3><p>${esc(S.club.legalAddress.value)} ${badge(S.club.legalAddress.status)}</p></div>`;
   $("#footInfo").innerHTML = `<p><strong>${esc(S.club.name)}</strong><br>Atletica leggera a Siracusa dal ${S.club.founded}<br>Codice FIDAL ${esc(S.club.fidalCode.value)}<br>${esc(S.club.legalAddress.value)}</p><p><a href="tel:${esc(c.secretary.tel)}">Segreteria ${esc(c.secretary.phone)}</a></p>`;
   $("#footLegal").innerHTML = `© ${new Date().getFullYear()} ${esc(S.club.name)}. Dati sugli atleti in forma aggregata, senza informazioni personali.` +
@@ -280,6 +288,7 @@ const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersect
 links.forEach(a => { const s = $(a.hash); if (s) secIO.observe(s); });
 
 const countUp = el => {
+  if (el.dataset.count == null) return;
   const to = +el.dataset.count; if (reduce) { el.textContent = to; return; }
   const t0 = performance.now(), d = 1600;
   const f = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
